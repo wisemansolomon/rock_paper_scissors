@@ -11,18 +11,17 @@ function playGame() {
     //two parties are playing this game and there is going to be a score so we need players score variables
     let humanScore = 0;
     let computerScore = 0;
+    let playAttempt = 0;
 
-    let playAttempt = 5;
-    while (playAttempt > 0) {
+    while (playAttempt < 5) {
+        //implement before we count therefore 1 is after logic has run meaning logic ran for 0.
         let computerChoice = getComputerChoice();
         let humanChoice = getHumanChoice();
         playRound(computerChoice, humanChoice);
-        playAttempt--;
-        if (playAttempt === 0) {
-            console.log("maximum play rounds exceeded, Game over");
-            return
-        }
+        playAttempt++;
     }
+    //after all attempts the loop exits and then we display below to user
+    console.log("maximum play rounds exceeded, Game over");
 
     function playRound(computerChoice, humanChoice) {
         if (computerChoice === humanChoice) {
